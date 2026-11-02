@@ -1,0 +1,198 @@
+{
+  "version": "stockout-v1-20261029",
+  "trained_at": "2026-10-29T11:56:58",
+  "horizon_days": 14,
+  "split": {
+    "test_cutoff": "2025-06-28",
+    "train_rows": 71503,
+    "test_rows": 24164,
+    "train_stockout_rate": 0.17285988000503474,
+    "test_stockout_rate": 0.23551564310544612,
+    "embargo_days": 14,
+    "test_series": 150
+  },
+  "thresholds": {
+    "logistic_regression": 0.26000000000000006,
+    "xgboost": 0.24000000000000005
+  },
+  "metrics": {
+    "logistic_regression": {
+      "threshold": 0.26000000000000006,
+      "accuracy": 0.862315841748055,
+      "precision": 0.6603364080303853,
+      "recall": 0.85538569671411,
+      "f1": 0.7453111842608895,
+      "roc_auc": 0.9398002525315291,
+      "pr_auc": 0.8328658118160924,
+      "brier": 0.08357366556794846,
+      "log_loss": 0.2613732958399517,
+      "confusion_matrix": {
+        "tn": 15969,
+        "fp": 2504,
+        "fn": 823,
+        "tp": 4868
+      },
+      "test_rows": 24164,
+      "majority_class_accuracy": 0.7644843568945539,
+      "stockout_rate": 0.23551564310544612,
+      "roc_auc_ci95": [
+        0.9303915879351581,
+        0.947842338278801
+      ],
+      "risk_levels": [
+        {
+          "level": "LOW",
+          "rows": 16085,
+          "actual_stockout_rate": 0.04003730183400684,
+          "avg_predicted": 0.027178616865024107
+        },
+        {
+          "level": "MEDIUM",
+          "rows": 2965,
+          "actual_stockout_rate": 0.37672849915682965,
+          "avg_predicted": 0.3402159207243254
+        },
+        {
+          "level": "HIGH",
+          "rows": 5114,
+          "actual_stockout_rate": 0.7684786859601095,
+          "avg_predicted": 0.7790129667375439
+        }
+      ]
+    },
+    "xgboost": {
+      "threshold": 0.24000000000000005,
+      "accuracy": 0.8805247475583513,
+      "precision": 0.6848628691983122,
+      "recall": 0.9126691266912669,
+      "f1": 0.7825235404896422,
+      "roc_auc": 0.961215299256178,
+      "pr_auc": 0.8891919026150334,
+      "brier": 0.06698199361562729,
+      "log_loss": 0.21209317445755005,
+      "confusion_matrix": {
+        "tn": 16083,
+        "fp": 2390,
+        "fn": 497,
+        "tp": 5194
+      },
+      "test_rows": 24164,
+      "majority_class_accuracy": 0.7644843568945539,
+      "stockout_rate": 0.23551564310544612,
+      "roc_auc_ci95": [
+        0.9536775417941767,
+        0.9673603091458433
+      ],
+      "risk_levels": [
+        {
+          "level": "LOW",
+          "rows": 16066,
+          "actual_stockout_rate": 0.023901406697373336,
+          "avg_predicted": 0.024300839751958847
+        },
+        {
+          "level": "MEDIUM",
+          "rows": 3143,
+          "actual_stockout_rate": 0.3655742920776328,
+          "avg_predicted": 0.34161296486854553
+        },
+        {
+          "level": "HIGH",
+          "rows": 4955,
+          "actual_stockout_rate": 0.8391523713420788,
+          "avg_predicted": 0.8048783540725708
+        }
+      ]
+    }
+  },
+  "cv": {
+    "logistic_regression": {
+      "cv_log_loss": 0.25755478586744834,
+      "cv_auc": 0.9402202040184393
+    },
+    "xgboost": {
+      "cv_log_loss": 0.23039347678422928,
+      "cv_auc": 0.9519741240486412
+    }
+  },
+  "best_params": {
+    "max_depth": 4,
+    "n_estimators": 150,
+    "learning_rate": 0.05,
+    "min_child_weight": 20,
+    "reg_lambda": 10.0
+  },
+  "rule_baselines_auc": {
+    "rank by days of cover (fewest first)": 0.9098271791388483,
+    "rank by stock vs reorder point (lowest first)": 0.8533982829214345,
+    "rank by cover minus days until the open order arrives": 0.8415663618940248
+  },
+  "importance": {
+    "days_of_cover": 0.3400999903678894,
+    "cover_minus_expected": 0.12770000100135803,
+    "cover_minus_lead": 0.11590000241994858,
+    "seasonality_flag": 0.07169999927282333,
+    "days_since_receipt": 0.03840000182390213,
+    "avg_lead_time": 0.030799999833106995,
+    "stock_to_reorder": 0.028300000354647636,
+    "oldest_open_age": 0.02370000071823597,
+    "reliability_score": 0.021299999207258224,
+    "month": 0.019500000402331352,
+    "days_to_expected": 0.019200000911951065,
+    "open_po_count": 0.016599999740719795,
+    "overdue_days": 0.016100000590085983,
+    "hist_delay_rate": 0.014499999582767487,
+    "sales_7d": 0.012900000438094139
+  },
+  "risk_levels": {
+    "medium": 0.2,
+    "high": 0.5
+  },
+  "grid_top": [
+    {
+      "max_depth": 4,
+      "n_estimators": 150,
+      "learning_rate": 0.05,
+      "min_child_weight": 20,
+      "reg_lambda": 10,
+      "cv_log_loss": 0.2304,
+      "cv_auc": 0.952
+    },
+    {
+      "max_depth": 2,
+      "n_estimators": 300,
+      "learning_rate": 0.05,
+      "min_child_weight": 20,
+      "reg_lambda": 10,
+      "cv_log_loss": 0.231,
+      "cv_auc": 0.9513
+    },
+    {
+      "max_depth": 4,
+      "n_estimators": 150,
+      "learning_rate": 0.05,
+      "min_child_weight": 60,
+      "reg_lambda": 10,
+      "cv_log_loss": 0.2315,
+      "cv_auc": 0.9517
+    },
+    {
+      "max_depth": 3,
+      "n_estimators": 300,
+      "learning_rate": 0.05,
+      "min_child_weight": 20,
+      "reg_lambda": 10,
+      "cv_log_loss": 0.2323,
+      "cv_auc": 0.9515
+    },
+    {
+      "max_depth": 3,
+      "n_estimators": 150,
+      "learning_rate": 0.05,
+      "min_child_weight": 20,
+      "reg_lambda": 10,
+      "cv_log_loss": 0.2328,
+      "cv_auc": 0.9509
+    }
+  ]
+}

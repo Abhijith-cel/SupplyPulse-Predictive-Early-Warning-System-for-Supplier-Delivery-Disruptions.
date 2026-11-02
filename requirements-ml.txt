@@ -1,0 +1,6 @@
+# Installed from Step 6 onward: python -m pip install -r requirements-ml.txt
+scikit-learn>=1.4
+xgboost>=2.0
+shap>=0.45
+bcrypt>=4.1
+PyJWT>=2.8

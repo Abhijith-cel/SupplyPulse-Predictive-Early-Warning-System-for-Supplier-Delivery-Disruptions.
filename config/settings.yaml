@@ -1,0 +1,49 @@
+# Business rules live here, not in code.
+risk_levels:        # score ranges (inclusive lower bound) - used from Step 10
+  low: 0
+  medium: 30
+  high: 60
+  critical: 80
+risk_weights:       # must sum to 1.0 - used from Step 10
+  delay_weight: 0.35
+  stockout_weight: 0.45
+  anomaly_weight: 0.20
+delay:
+  threshold_days: 1         # a delivery is "delayed" if delay_days > this
+supplier:
+  reliability_high: 0.85    # reliability_score >= this  -> "High"
+  reliability_moderate: 0.70  # >= this -> "Moderate", else "Low"
+  trend_window_days: 180    # "recent" period used for the performance trend
+  trend_change_pp: 5.0      # delay-rate change (percentage points) needed to call Declining/Improving
+  trend_min_orders: 3       # minimum recent deliveries before a trend is shown
+preprocessing:
+  outlier_iqr_k: 3.0        # IQR multiplier for outlier flagging
+forecasting:
+  min_history_days: 60     # fewer days of sales than this -> product is skipped
+  backtest_horizon_days: 30 # each backtest window forecasts this many days
+  backtest_folds: 3         # rolling-origin windows (last 3 x 30 days)
+  ma_window: 14             # moving-average window (days)
+  seasonal_period: 7        # weekly seasonality for Holt-Winters
+  interval_level: 0.90      # prediction-interval coverage
+  simulations: 500          # simulated paths used for the Holt-Winters interval
+  max_horizon_days: 90      # forecasts are stored for this many days (dashboard shows 7/30/90)
+  seed: 42
+delay_model:
+  history_window: 10
+  test_fraction: 0.25
+  cv_folds: 4
+  risk_medium: 0.20
+  risk_high: 0.35
+  bootstrap_rounds: 500
+  seed: 42
+alerts:
+  stockout_probability: 0.70
+  delay_probability: 0.70
+stockout_model:
+  horizon_days: 14
+  test_fraction: 0.25
+  cv_folds: 4
+  risk_medium: 0.20
+  risk_high: 0.50
+  bootstrap_rounds: 300
+  seed: 42
