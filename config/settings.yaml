@@ -1,13 +1,15 @@
 # Business rules live here, not in code.
-risk_levels:        # score ranges (inclusive lower bound) - used from Step 10
+risk_levels:        # score ranges (inclusive lower bound) - used by ml/risk_scoring/scorer.py
   low: 0
   medium: 30
   high: 60
   critical: 80
-risk_weights:       # must sum to 1.0 - used from Step 10
+risk_weights:       # must sum to 1.0 - used by ml/risk_scoring/scorer.py
   delay_weight: 0.35
   stockout_weight: 0.45
   anomaly_weight: 0.20
+risk_scoring:
+  anomaly_saturation_rate: 0.10   # share of IQR-flagged records at which a product/supplier anomaly score reaches 100
 delay:
   threshold_days: 1         # a delivery is "delayed" if delay_days > this
 supplier:
@@ -37,8 +39,14 @@ delay_model:
   bootstrap_rounds: 500
   seed: 42
 alerts:
-  stockout_probability: 0.70
-  delay_probability: 0.70
+  stockout_probability: 0.70   # probability at/above which a stockout alert is HIGH
+  delay_probability: 0.70      # probability at/above which a delay alert is HIGH
+  critical_probability: 0.90   # probability at/above which a probability alert is CRITICAL
+  min_severity: WARNING        # lowest severity that is stored (INFO < WARNING < HIGH < CRITICAL)
+  composite_entities: [product, supplier]   # which composite High/Critical risks raise alerts
+recommendations:
+  buffer_days: 7                          # extra days of demand to cover on top of supplier lead time
+  transfer_source_max_probability: 0.20   # a warehouse may donate stock only if its own stockout probability is below this
 stockout_model:
   horizon_days: 14
   test_fraction: 0.25
@@ -47,3 +55,16 @@ stockout_model:
   risk_high: 0.50
   bootstrap_rounds: 300
   seed: 42
+anomaly_detection:           # used by ml/anomaly_detection/detector.py (Module 11)
+  z_flag: 5.0                # robust (median/MAD) z-score at which a record is an anomaly
+  z_saturation: 10.0         # |z| at which the anomaly score reaches 100
+  min_history: 8             # records an entity needs before its own history is the reference
+  min_series_days: 28        # drawdown days a product-warehouse series needs for inventory-drop checks
+  lookback_days: 90          # window for product / supplier anomaly scores fed into the composite risk
+  seed: 42
+  isolation_forest:
+    enabled: true
+    flag_score: 0.60         # Isolation Forest anomaly score (0.5 typical, 1 most isolated) needed to report a shipment profile
+    n_estimators: 200
+    combo_z: 2.0             # an input counts as individually unusual at this |z| (two or more are required)
+    min_rows: 30

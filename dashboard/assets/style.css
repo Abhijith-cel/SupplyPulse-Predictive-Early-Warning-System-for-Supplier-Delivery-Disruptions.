@@ -1,0 +1,272 @@
+/* ============================================================
+   SupplyPulse – Custom Dashboard Stylesheet
+   Complements .streamlit/config.toml theme tokens
+   ============================================================ */
+
+/* ── Hero Banner ──────────────────────────────────────────── */
+.hero-banner {
+  background: linear-gradient(135deg, #0F2942 0%, #0F4C81 60%, #146B8C 100%);
+  border-radius: 14px;
+  padding: 1.75rem 2rem;
+  color: #FFFFFF;
+  box-shadow: 0 10px 28px rgba(15, 41, 66, 0.16),
+              0 2px 6px rgba(15, 41, 66, 0.08);
+  margin-bottom: 1.25rem;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-status-pill {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(8px);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #F8FAFC;
+  white-space: nowrap;
+}
+
+.hero-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #34D399;
+  box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.28);
+}
+
+.hero-banner::after {
+  content: "";
+  position: absolute;
+  top: -40%;
+  right: -10%;
+  width: 320px;
+  height: 320px;
+  background: radial-gradient(circle, rgba(52, 211, 153, 0.18) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #6EE7B7;
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(110, 231, 183, 0.3);
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  margin-bottom: 0.7rem;
+}
+
+.hero-title {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin: 0 0 0.4rem 0;
+}
+
+.hero-subtitle {
+  font-size: 0.96rem;
+  color: #CBD5E1;
+  line-height: 1.5;
+  max-width: 680px;
+  margin: 0;
+}
+
+/* ── Section Heading ──────────────────────────────────────── */
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 1.25rem 0 0.6rem 0;
+}
+
+.section-header-title {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: #0F172A;
+  letter-spacing: -0.01em;
+}
+
+.section-header-sub {
+  font-size: 0.82rem;
+  color: #64748B;
+}
+
+/* ── KPI Metric Cards ─────────────────────────────────────── */
+.metric-card {
+  background: #FFFFFF;
+  border-radius: 12px;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid #E2E8F0;
+  border-top: 3px solid #0F4C81;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04),
+              0 4px 12px rgba(15, 23, 42, 0.03);
+  transition: box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+
+.metric-card:hover {
+  box-shadow: 0 8px 22px rgba(15, 76, 129, 0.10),
+              0 2px 6px rgba(15, 23, 42, 0.05);
+  transform: translateY(-2px);
+}
+
+.metric-card.accent-green { border-top-color: #10B981; }
+.metric-card.accent-amber { border-top-color: #F59E0B; }
+.metric-card.accent-red   { border-top-color: #EF4444; }
+
+.metric-card .metric-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #64748B;
+  font-weight: 600;
+  margin-bottom: 0.45rem;
+}
+
+.metric-card .metric-value {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #0F172A;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.metric-card .metric-delta {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #64748B;
+  margin-top: 0.35rem;
+}
+
+.metric-card .metric-delta.positive { color: #059669; }
+.metric-card .metric-delta.negative { color: #DC2626; }
+
+/* ── Risk Severity Badges ─────────────────────────────────── */
+.badge-low,
+.badge-medium,
+.badge-high,
+.badge-critical {
+  display: inline-block;
+  padding: 0.25em 0.8em;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.badge-low {
+  background: #ECFDF5;
+  color: #047857;
+  border: 1px solid #A7F3D0;
+}
+
+.badge-medium {
+  background: #FFFBEB;
+  color: #B45309;
+  border: 1px solid #FDE68A;
+}
+
+.badge-high {
+  background: #FFF7ED;
+  color: #C2410C;
+  border: 1px solid #FED7AA;
+}
+
+.badge-critical {
+  background: #FEF2F2;
+  color: #B91C1C;
+  border: 1px solid #FECACA;
+}
+
+/* ── Role Permission Cards ────────────────────────────────── */
+.role-card {
+  background: #FFFFFF;
+  border-radius: 12px;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid #E2E8F0;
+  border-left: 4px solid #0F4C81;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  height: 100%;
+}
+
+.role-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.07);
+}
+
+.role-card.role-admin   { border-left-color: #6366F1; }
+.role-card.role-manager { border-left-color: #0F4C81; }
+.role-card.role-viewer  { border-left-color: #0EA5E9; }
+.role-card.role-planner { border-left-color: #10B981; }
+
+.role-card .role-tag {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #64748B;
+  margin-bottom: 0.25rem;
+}
+
+.role-card .role-title {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: #0F172A;
+  margin-bottom: 0.35rem;
+}
+
+.role-card .role-desc {
+  font-size: 0.83rem;
+  color: #475569;
+  line-height: 1.5;
+}
+
+/* ── Quick Nav Card ───────────────────────────────────────── */
+.nav-card-desc {
+  font-size: 0.82rem;
+  color: #64748B;
+  line-height: 1.45;
+  margin-top: 0.25rem;
+}
+
+/* ── Utility helpers ──────────────────────────────────────── */
+.text-muted {
+  color: #64748B;
+  font-size: 0.82rem;
+}
+
+.section-divider {
+  border: none;
+  border-top: 1px solid #E2E8F0;
+  margin: 1.25rem 0;
+}
+
+.accent-text { color: #059669; font-weight: 700; }
+.primary-text { color: #0F4C81; font-weight: 700; }

@@ -1,7 +1,7 @@
 """All SQLAlchemy models (9 tables)."""
 import datetime as dt
 
-from sqlalchemy import Date, DateTime, Float, ForeignKey, Index, Integer, String, Text, func
+from sqlalchemy import Date, DateTime, Float, ForeignKey, Index, Integer, String, Text, func, text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database.base import Base
@@ -92,11 +92,21 @@ class Alert(Base):
     alert_type: Mapped[str] = mapped_column(String(40))
     product_id: Mapped[int | None] = mapped_column(ForeignKey("products.product_id"), nullable=True)
     supplier_id: Mapped[int | None] = mapped_column(ForeignKey("suppliers.supplier_id"), nullable=True)
-    severity: Mapped[str] = mapped_column(String(20))
+    severity: Mapped[str] = mapped_column(String(20))  # INFO / WARNING / HIGH / CRITICAL
     message: Mapped[str] = mapped_column(Text)
     risk_score: Mapped[float | None] = mapped_column(Float, nullable=True)
     created_at: Mapped[dt.datetime] = mapped_column(DateTime, server_default=func.now())
-    status: Mapped[str] = mapped_column(String(20), default="New", index=True)  # New / Acknowledged / Resolved
+    # OPEN / ACKNOWLEDGED / RESOLVED  (legacy value "New" is treated as OPEN by app/services/alert_service.py)
+    status: Mapped[str] = mapped_column(String(20), default="OPEN", index=True)
+    # --- added for Module 14 (existing databases are upgraded by alert_service.ensure_alert_schema) ---
+    entity_key: Mapped[str | None] = mapped_column(String(80), nullable=True, index=True)   # e.g. "po:12", "product:5:wh:2"
+    recommendation: Mapped[str | None] = mapped_column(Text, nullable=True)
+    updated_at: Mapped[dt.datetime | None] = mapped_column(DateTime, nullable=True)
+    resolved_at: Mapped[dt.datetime | None] = mapped_column(DateTime, nullable=True)
+    # at most one unresolved alert per (alert_type, entity_key): database-level duplicate prevention
+    __table_args__ = (Index("ux_alerts_unresolved_key", "alert_type", "entity_key", unique=True,
+                            sqlite_where=text("status <> 'RESOLVED'"),
+                            postgresql_where=text("status <> 'RESOLVED'")),)
 
 
 class User(Base):

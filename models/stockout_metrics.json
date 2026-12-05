@@ -1,118 +1,118 @@
 {
-  "version": "stockout-v1-20261029",
-  "trained_at": "2026-10-29T11:56:58",
+  "version": "stockout-v1-20261205",
+  "trained_at": "2026-12-05T10:10:21",
   "horizon_days": 14,
   "split": {
     "test_cutoff": "2025-06-28",
-    "train_rows": 71503,
-    "test_rows": 24164,
-    "train_stockout_rate": 0.17285988000503474,
-    "test_stockout_rate": 0.23551564310544612,
+    "train_rows": 71625,
+    "test_rows": 23961,
+    "train_stockout_rate": 0.15840837696335078,
+    "test_stockout_rate": 0.2284545720128542,
     "embargo_days": 14,
     "test_series": 150
   },
   "thresholds": {
-    "logistic_regression": 0.26000000000000006,
-    "xgboost": 0.24000000000000005
+    "logistic_regression": 0.38000000000000006,
+    "xgboost": 0.38000000000000006
   },
   "metrics": {
     "logistic_regression": {
-      "threshold": 0.26000000000000006,
-      "accuracy": 0.862315841748055,
-      "precision": 0.6603364080303853,
-      "recall": 0.85538569671411,
-      "f1": 0.7453111842608895,
-      "roc_auc": 0.9398002525315291,
-      "pr_auc": 0.8328658118160924,
-      "brier": 0.08357366556794846,
-      "log_loss": 0.2613732958399517,
+      "threshold": 0.38000000000000006,
+      "accuracy": 0.8747548098994199,
+      "precision": 0.7147074144816808,
+      "recall": 0.7519181585677749,
+      "f1": 0.732840737113861,
+      "roc_auc": 0.9349065046231522,
+      "pr_auc": 0.8214883768183463,
+      "brier": 0.08452967462807813,
+      "log_loss": 0.26837863803695666,
       "confusion_matrix": {
-        "tn": 15969,
-        "fp": 2504,
-        "fn": 823,
-        "tp": 4868
+        "tn": 16844,
+        "fp": 1643,
+        "fn": 1358,
+        "tp": 4116
       },
-      "test_rows": 24164,
-      "majority_class_accuracy": 0.7644843568945539,
-      "stockout_rate": 0.23551564310544612,
+      "test_rows": 23961,
+      "majority_class_accuracy": 0.7715454279871458,
+      "stockout_rate": 0.2284545720128542,
       "roc_auc_ci95": [
-        0.9303915879351581,
-        0.947842338278801
+        0.9246305767241483,
+        0.9426919885863831
       ],
       "risk_levels": [
         {
           "level": "LOW",
-          "rows": 16085,
-          "actual_stockout_rate": 0.04003730183400684,
-          "avg_predicted": 0.027178616865024107
+          "rows": 16087,
+          "actual_stockout_rate": 0.04183502206750792,
+          "avg_predicted": 0.029205650295857585
         },
         {
           "level": "MEDIUM",
-          "rows": 2965,
-          "actual_stockout_rate": 0.37672849915682965,
-          "avg_predicted": 0.3402159207243254
+          "rows": 3286,
+          "actual_stockout_rate": 0.36731588557516737,
+          "avg_predicted": 0.33918373725464085
         },
         {
           "level": "HIGH",
-          "rows": 5114,
-          "actual_stockout_rate": 0.7684786859601095,
-          "avg_predicted": 0.7790129667375439
+          "rows": 4588,
+          "actual_stockout_rate": 0.7833478639930253,
+          "avg_predicted": 0.7505627888437184
         }
       ]
     },
     "xgboost": {
-      "threshold": 0.24000000000000005,
-      "accuracy": 0.8805247475583513,
-      "precision": 0.6848628691983122,
-      "recall": 0.9126691266912669,
-      "f1": 0.7825235404896422,
-      "roc_auc": 0.961215299256178,
-      "pr_auc": 0.8891919026150334,
-      "brier": 0.06698199361562729,
-      "log_loss": 0.21209317445755005,
+      "threshold": 0.38000000000000006,
+      "accuracy": 0.8934101247861108,
+      "precision": 0.7504288164665524,
+      "recall": 0.7992327365728901,
+      "f1": 0.7740622788393489,
+      "roc_auc": 0.9548595198249196,
+      "pr_auc": 0.8752116340047398,
+      "brier": 0.070512555539608,
+      "log_loss": 0.22446374595165253,
       "confusion_matrix": {
-        "tn": 16083,
-        "fp": 2390,
-        "fn": 497,
-        "tp": 5194
+        "tn": 17032,
+        "fp": 1455,
+        "fn": 1099,
+        "tp": 4375
       },
-      "test_rows": 24164,
-      "majority_class_accuracy": 0.7644843568945539,
-      "stockout_rate": 0.23551564310544612,
+      "test_rows": 23961,
+      "majority_class_accuracy": 0.7715454279871458,
+      "stockout_rate": 0.2284545720128542,
       "roc_auc_ci95": [
-        0.9536775417941767,
-        0.9673603091458433
+        0.9469423624248466,
+        0.9611466977070514
       ],
       "risk_levels": [
         {
           "level": "LOW",
-          "rows": 16066,
-          "actual_stockout_rate": 0.023901406697373336,
-          "avg_predicted": 0.024300839751958847
+          "rows": 16040,
+          "actual_stockout_rate": 0.029675810473815463,
+          "avg_predicted": 0.026214953511953354
         },
         {
           "level": "MEDIUM",
-          "rows": 3143,
-          "actual_stockout_rate": 0.3655742920776328,
-          "avg_predicted": 0.34161296486854553
+          "rows": 3176,
+          "actual_stockout_rate": 0.3359571788413098,
+          "avg_predicted": 0.33770787715911865
         },
         {
           "level": "HIGH",
-          "rows": 4955,
-          "actual_stockout_rate": 0.8391523713420788,
-          "avg_predicted": 0.8048783540725708
+          "rows": 4745,
+          "actual_stockout_rate": 0.8284510010537408,
+          "avg_predicted": 0.7838972210884094
         }
       ]
     }
   },
   "cv": {
     "logistic_regression": {
-      "cv_log_loss": 0.25755478586744834,
-      "cv_auc": 0.9402202040184393
+      "cv_log_loss": 0.2527629437097065,
+      "cv_auc": 0.9333386727452655
     },
     "xgboost": {
-      "cv_log_loss": 0.23039347678422928,
-      "cv_auc": 0.9519741240486412
+      "cv_log_loss": 0.21800648048520088,
+      "cv_auc": 0.9502835134628218
     }
   },
   "best_params": {
@@ -123,26 +123,26 @@
     "reg_lambda": 10.0
   },
   "rule_baselines_auc": {
-    "rank by days of cover (fewest first)": 0.9098271791388483,
-    "rank by stock vs reorder point (lowest first)": 0.8533982829214345,
-    "rank by cover minus days until the open order arrives": 0.8415663618940248
+    "rank by days of cover (fewest first)": 0.9007471829585924,
+    "rank by stock vs reorder point (lowest first)": 0.8597253480850056,
+    "rank by cover minus days until the open order arrives": 0.8381503268874183
   },
   "importance": {
-    "days_of_cover": 0.3400999903678894,
-    "cover_minus_expected": 0.12770000100135803,
-    "cover_minus_lead": 0.11590000241994858,
-    "seasonality_flag": 0.07169999927282333,
-    "days_since_receipt": 0.03840000182390213,
-    "avg_lead_time": 0.030799999833106995,
-    "stock_to_reorder": 0.028300000354647636,
-    "oldest_open_age": 0.02370000071823597,
-    "reliability_score": 0.021299999207258224,
-    "month": 0.019500000402331352,
-    "days_to_expected": 0.019200000911951065,
-    "open_po_count": 0.016599999740719795,
-    "overdue_days": 0.016100000590085983,
-    "hist_delay_rate": 0.014499999582767487,
-    "sales_7d": 0.012900000438094139
+    "days_of_cover": 0.33899998664855957,
+    "cover_minus_expected": 0.12800000607967377,
+    "cover_minus_lead": 0.09749999642372131,
+    "stock_to_reorder": 0.04690000042319298,
+    "days_since_receipt": 0.04659999907016754,
+    "avg_lead_time": 0.044199999421834946,
+    "reliability_score": 0.03480000048875809,
+    "oldest_open_age": 0.02889999933540821,
+    "days_to_expected": 0.025200000032782555,
+    "open_po_count": 0.022299999371170998,
+    "seasonality_flag": 0.02199999988079071,
+    "sales_7d": 0.016100000590085983,
+    "recent_delay_rate": 0.015699999406933784,
+    "category_Home & Kitchen": 0.015699999406933784,
+    "hist_delay_rate": 0.013000000268220901
   },
   "risk_levels": {
     "medium": 0.2,
@@ -155,17 +155,17 @@
       "learning_rate": 0.05,
       "min_child_weight": 20,
       "reg_lambda": 10,
-      "cv_log_loss": 0.2304,
-      "cv_auc": 0.952
+      "cv_log_loss": 0.218,
+      "cv_auc": 0.9503
     },
     {
-      "max_depth": 2,
-      "n_estimators": 300,
+      "max_depth": 3,
+      "n_estimators": 150,
       "learning_rate": 0.05,
       "min_child_weight": 20,
       "reg_lambda": 10,
-      "cv_log_loss": 0.231,
-      "cv_auc": 0.9513
+      "cv_log_loss": 0.2189,
+      "cv_auc": 0.9486
     },
     {
       "max_depth": 4,
@@ -173,8 +173,17 @@
       "learning_rate": 0.05,
       "min_child_weight": 60,
       "reg_lambda": 10,
-      "cv_log_loss": 0.2315,
-      "cv_auc": 0.9517
+      "cv_log_loss": 0.2198,
+      "cv_auc": 0.9494
+    },
+    {
+      "max_depth": 3,
+      "n_estimators": 150,
+      "learning_rate": 0.05,
+      "min_child_weight": 60,
+      "reg_lambda": 10,
+      "cv_log_loss": 0.2207,
+      "cv_auc": 0.948
     },
     {
       "max_depth": 3,
@@ -182,17 +191,8 @@
       "learning_rate": 0.05,
       "min_child_weight": 20,
       "reg_lambda": 10,
-      "cv_log_loss": 0.2323,
-      "cv_auc": 0.9515
-    },
-    {
-      "max_depth": 3,
-      "n_estimators": 150,
-      "learning_rate": 0.05,
-      "min_child_weight": 20,
-      "reg_lambda": 10,
-      "cv_log_loss": 0.2328,
-      "cv_auc": 0.9509
+      "cv_log_loss": 0.2216,
+      "cv_auc": 0.949
     }
   ]
 }

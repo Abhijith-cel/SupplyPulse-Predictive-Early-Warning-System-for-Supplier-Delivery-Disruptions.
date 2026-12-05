@@ -1,0 +1,26 @@
+## Modules 12 and 14 - Risk scoring and early warnings
+
+Install everything with one command (requirements.txt now includes requirements-ml.txt):
+
+    python -m pip install -r requirements.txt
+
+Run order (after preprocessing and model training):
+
+    python -m scripts.run_preprocessing
+    python -m scripts.train_delay_model
+    python -m scripts.train_stockout_model
+    python -m scripts.generate_alerts --dry-run     # preview
+    python -m scripts.generate_alerts               # store alerts in supplypulse.db
+    python -m streamlit run dashboard/Home.py
+
+New pages: **5 Supply Chain Risk** (supplier / shipment / product rankings) and **6 Early Warnings**
+(active alerts, recommendations, history, acknowledge / resolve).
+
+Composite risk = Delay x 0.35 + Stockout x 0.45 + Anomaly x 0.20 (config/settings.yaml). Missing components are
+left out and the remaining weights re-normalised; they are never counted as zero. The anomaly component is
+provisional: it uses the IQR outlier flags from preprocessing until Module 11 exists.
+
+Tests: `python -m pytest`  (database tests need SQLAlchemy installed, which requirements.txt provides).
+
+Note: the dashboard talks to the database and the model files directly. FastAPI currently exposes only /health,
+so the API does not need to be running for any page.

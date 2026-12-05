@@ -1,6 +1,6 @@
-# Installed from Step 6 onward: python -m pip install -r requirements-ml.txt
+# Machine-learning dependencies. Installed automatically by requirements.txt (it includes this file).
 scikit-learn>=1.4
 xgboost>=2.0
-shap>=0.45
-bcrypt>=4.1
-PyJWT>=2.8
+shap>=0.45          # Module 13 (SHAP explanations; the app falls back to XGBoost's built-in TreeSHAP if it is missing)
+bcrypt>=4.1         # password hashing (Module 1)
+PyJWT>=2.8          # access tokens (Module 1)

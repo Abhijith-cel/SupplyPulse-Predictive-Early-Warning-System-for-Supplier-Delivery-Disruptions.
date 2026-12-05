@@ -1,0 +1,74 @@
+# SupplyPulse — Cohesive Enterprise Supply Chain Theme
+
+[theme]
+base = "light"
+primaryColor = "#0F4C81"
+backgroundColor = "#F8FAFC"
+secondaryBackgroundColor = "#FFFFFF"
+codeBackgroundColor = "#F1F5F9"
+textColor = "#0F172A"
+linkColor = "#0F4C81"
+borderColor = "#E2E8F0"
+codeTextColor = "#334155"
+
+greenColor = "#10B981"
+redColor = "#EF4444"
+yellowColor = "#F59E0B"
+orangeColor = "#F97316"
+blueColor = "#0F4C81"
+violetColor = "#6366F1"
+grayColor = "#64748B"
+
+showWidgetBorder = true
+showSidebarBorder = true
+baseRadius = "10px"
+buttonRadius = "8px"
+
+font = "'Inter':https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+headingFont = "'Inter':https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&display=swap"
+codeFont = "'JetBrains Mono':https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap"
+baseFontSize = 14
+baseFontWeight = 400
+codeFontSize = "13px"
+headingFontSizes = ["30px", "22px", "18px", "16px", "14px", "12px"]
+headingFontWeights = [700, 700, 600, 600, 600, 500]
+linkUnderline = false
+paddingTop = "1.25rem"
+paddingBottom = "3rem"
+
+chartCategoricalColors = [
+    "#0F4C81",
+    "#10B981",
+    "#F59E0B",
+    "#EF4444",
+    "#6366F1",
+    "#0EA5E9",
+    "#F97316",
+    "#64748B",
+]
+chartSequentialColors = [
+    "#F0F9FF",
+    "#E0F2FE",
+    "#BAE6FD",
+    "#7DD3FC",
+    "#38BDF8",
+    "#0EA5E9",
+    "#0284C7",
+    "#0369A1",
+    "#075985",
+    "#0C4A6E",
+]
+dataframeBorderColor = "#E2E8F0"
+dataframeHeaderBackgroundColor = "#F1F5F9"
+dataframeHeaderTextColor = "#0F172A"
+
+[theme.sidebar]
+backgroundColor = "#0F2942"
+secondaryBackgroundColor = "#163859"
+codeBackgroundColor = "#1E4973"
+textColor = "#F1F5F9"
+borderColor = "#1E4973"
+primaryColor = "#34D399"
+linkColor = "#6EE7B7"
+paddingTop = "1rem"
+paddingBottom = "1.5rem"

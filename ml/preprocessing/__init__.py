@@ -1,2 +1,3 @@
-from ml.preprocessing.cleaning import (apply_scaler, clean_table, drop_orphans, encode_categorical,  # noqa: F401
-                                       fit_scaler, flag_outliers, load_processed, load_raw, run_pipeline, validate)
+"""Preprocessing package: re-exports everything defined in cleaning.py (load_raw, load_processed, clean_table,
+flag_outliers, validate, drop_orphans, encode_categorical, fit_scaler, apply_scaler, run_pipeline, RAW_DIR, PROCESSED_DIR ...)."""
+from ml.preprocessing.cleaning import *  # noqa: F401,F403

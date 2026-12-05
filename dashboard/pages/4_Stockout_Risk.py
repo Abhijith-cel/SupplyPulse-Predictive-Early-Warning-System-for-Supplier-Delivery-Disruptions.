@@ -1,4 +1,4 @@
-"""Stockout risk page: which products may run out, model quality, and a check for one product."""
+"""Stockout risk page: which products may run out, model quality, SHAP explanations, and a check for one product."""
 import json
 import sys
 from pathlib import Path
@@ -12,11 +12,18 @@ import streamlit as st
 from sklearn.metrics import roc_curve
 
 from app.core.config import BASE_DIR
+from dashboard.components.explain_ui import render_explanations
+from dashboard.components.ui_helpers import format_product_label
 from ml.preprocessing import load_processed
-from ml.stockout_prediction.features import FEATURE_HELP
+from dashboard.components.labels import relabel_tables
+from ml.stockout_prediction.features import FEATURE_HELP, build_dataset
 from ml.stockout_prediction.model import BASELINE, PRIMARY, ModelNotAvailableError, load_bundle, predict_stockout
 
 st.set_page_config(page_title="SupplyPulse - Stockout Risk", page_icon="📦", layout="wide")
+from dashboard.components.ui_helpers import load_custom_css
+load_custom_css()
+from dashboard.components.auth_ui import require_login  # noqa: E402
+require_login()
 st.title("📦 Stockout Risk Prediction")
 st.caption("A machine-learning model estimates the probability that a product's stock will hit zero within the next "
            "few days. Created by `python -m scripts.train_stockout_model`.")
@@ -38,6 +45,14 @@ def bundle():
     return load_bundle()
 
 
+@st.cache_data(show_spinner="Building stockout features...")
+def explain_data(_tables, horizon: int):
+    """Latest row of every product-warehouse (to pick from) and a sample of past rows (for the global view),
+    with the model's input columns."""
+    labelled, current_rows = build_dataset(_tables, horizon)
+    return current_rows, labelled.sample(min(1500, len(labelled)), random_state=0)
+
+
 try:
     tables, metrics, test, current = load()
 except (FileNotFoundError, ModuleNotFoundError) as e:
@@ -46,12 +61,13 @@ except (FileNotFoundError, ModuleNotFoundError) as e:
 
 H = metrics["horizon_days"]
 levels = metrics["risk_levels"]
-prod = tables["products"][["product_id", "product_name"]]
+prod = relabel_tables(tables)["products"][["product_id", "product_name", "category"]]   # "PROD-001 — Name (Category)"
 scores = current.merge(prod, on="product_id", how="left")
 scores["stockout_probability_%"] = (scores["stockout_probability"] * 100).round(1)
 as_of = scores["date"].max().date()
 
-tab_now, tab_quality, tab_check = st.tabs(["Current risk", "Model quality", "Check a product"])
+tab_now, tab_quality, tab_why, tab_check = st.tabs(["Current risk", "Model quality", "Why was it flagged?",
+                                                    "Check a product"])
 
 with tab_now:
     k = st.columns(4)
@@ -73,7 +89,7 @@ with tab_now:
                  hide_index=True, width="stretch")
     st.caption(f"As of {as_of}. Probability that stock reaches zero within {H} days. MEDIUM when ≥ {levels['medium']:.0%}, "
                f"HIGH when ≥ {levels['high']:.0%} (config/settings.yaml). The 'reason' column uses simple rules; "
-               "model-based explanations with SHAP come in a later module.")
+               "the 'Why was it flagged?' tab shows model-based SHAP explanations.")
     if len(view):
         top = view.iloc[0]
         st.info(f"Highest risk in this view: {top['product_name']} in warehouse {int(top['warehouse_id'])} → "
@@ -133,6 +149,28 @@ with tab_quality:
         st.table(pd.DataFrame({"feature": list(FEATURE_HELP), "meaning": list(FEATURE_HELP.values())}))
     st.info("All results come from synthetic data and do not predict real-world accuracy. "
             f"Model version: {metrics['version']}.")
+
+with tab_why:
+    try:
+        cur_rows, reference = explain_data(tables, int(H))
+        # Names only are merged in: every other column on cur_rows is a model input and must stay untouched.
+        info = cur_rows.merge(prod, on="product_id", how="left")
+        info = info.merge(current[["product_id", "warehouse_id", "stockout_probability"]],
+                          on=["product_id", "warehouse_id"], how="left")
+        in_stock = info["stock_level"] > 0
+        n_out = int((~in_stock).sum())
+        info = info[in_stock].sort_values("stockout_probability", ascending=False, na_position="last").reset_index(drop=True)
+        labels = [f"{r.product_name} - warehouse {int(r.warehouse_id)} - stock {int(r.stock_level)}"
+                  for r in info.itertuples()]
+        note = (f"{n_out} product-warehouse pair(s) already have zero stock. The model is trained on in-stock days only, "
+                "so those are shown as 100% risk on 'Current risk' and are not explained here." if n_out else None)
+        render_explanations(bundle=bundle(), kind="stockout", rows=info, labels=labels, reference=reference,
+                            feature_help=FEATURE_HELP, key="stockout", noun="product in a warehouse", note=note)
+    except ModelNotAvailableError as e:
+        st.error(str(e))
+    except Exception as e:                     # keep the other tabs working if explanations fail
+        st.error(f"Explanations are unavailable: {e}")
+        st.caption("If this mentions 'shap', run: python -m pip install shap  (the app falls back to XGBoost's built-in TreeSHAP otherwise).")
 
 with tab_check:
     st.write("Check one product in one warehouse using the saved model and the latest data.")

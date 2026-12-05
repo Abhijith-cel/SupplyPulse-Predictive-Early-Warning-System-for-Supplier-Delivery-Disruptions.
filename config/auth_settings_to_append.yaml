@@ -1,0 +1,6 @@
+auth:                          # Module 1 (non-secret settings; the JWT secret is NEVER stored here - see .env.example)
+  token_minutes: 60            # access-token lifetime (SUPPLYPULSE_TOKEN_MINUTES overrides)
+  max_failed_attempts: 5       # consecutive wrong passwords before the account is locked
+  lockout_minutes: 15
+  min_password_length: 10
+  bcrypt_rounds: 12            # password hashing cost (10-15)

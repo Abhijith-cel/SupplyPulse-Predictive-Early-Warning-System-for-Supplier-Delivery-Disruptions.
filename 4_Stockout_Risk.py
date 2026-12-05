@@ -25,7 +25,7 @@ PROCESSED = BASE_DIR / "data" / "processed"
 
 
 @st.cache_data(show_spinner="Loading data...")
-def load():
+def load_stockout():
     t = load_processed()
     metrics = json.loads((BASE_DIR / "models" / "stockout_metrics.json").read_text())
     test = pd.read_csv(PROCESSED / "stockout_test_predictions.csv", parse_dates=["date"])
@@ -34,12 +34,12 @@ def load():
 
 
 @st.cache_resource
-def bundle():
+def stockout_bundle():
     return load_bundle()
 
 
 try:
-    tables, metrics, test, current = load()
+    tables, metrics, test, current = load_stockout()
 except (FileNotFoundError, ModuleNotFoundError) as e:
     st.error(f"{e}\n\nRun: python -m scripts.train_stockout_model")
     st.stop()
@@ -143,7 +143,7 @@ with tab_check:
     wid = c2.selectbox("Warehouse", whs)
     if st.button("Check stockout risk"):
         try:
-            res = predict_stockout(pid, int(wid), tables, bundle())
+            res = predict_stockout(pid, int(wid), tables, stockout_bundle())
         except ModelNotAvailableError as e:
             st.error(str(e))
         except ValueError as e:

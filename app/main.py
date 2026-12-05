@@ -6,6 +6,7 @@ import uvicorn
 from fastapi import FastAPI
 from sqlalchemy import func, select, text
 
+from app.api.routes import api_router          # includes /api/v1/auth/*, /users, /activity-log, /alerts and the data endpoints
 from app.core.config import get_settings
 from app.core.logging_config import setup_logging
 from app.database.init_db import init_db
@@ -24,6 +25,7 @@ async def lifespan(_: FastAPI):
 
 
 app = FastAPI(title="SupplyPulse API", version="0.1.0", lifespan=lifespan)
+app.include_router(api_router)
 
 
 @app.get("/health")

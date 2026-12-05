@@ -76,7 +76,7 @@ def make_xgboost(seed: int, **params) -> Pipeline:
 def time_split(df: pd.DataFrame, test_fraction: float) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
     """Chronological train/test split with an embargo (training labels must be known before the test period)."""
     df = df.sort_values("order_date").reset_index(drop=True)
-    cutoff = df["order_date"].quantile(1 - test_fraction)
+    cutoff = df["order_date"].quantile(1 - test_fraction).normalize()
     train = df[(df["order_date"] < cutoff) & (df["actual_delivery_date"] < cutoff)]
     test = df[df["order_date"] >= cutoff]
     info = {"test_cutoff": str(cutoff.date()), "train_rows": int(len(train)), "test_rows": int(len(test)),

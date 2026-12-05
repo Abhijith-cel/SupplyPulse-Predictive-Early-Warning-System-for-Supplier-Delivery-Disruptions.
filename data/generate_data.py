@@ -21,12 +21,12 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-
 from app.core.config import BASE_DIR
+from data.names import product_names, supplier_names
 
 log = logging.getLogger(__name__)
 RAW_DIR = BASE_DIR / "data" / "raw"
-REGIONS = ["North America", "Europe", "Asia", "South America", "Middle East"]
+REGIONS = ["North India", "West India", "South India", "East India", "Central India"]
 CATEGORIES = ["Electronics", "Apparel", "Home & Kitchen", "Grocery", "Sports", "Health"]
 HIGH_DEMAND_SHARE = 0.2   # fraction of products that are fast movers
 
@@ -43,10 +43,11 @@ def generate(n_suppliers=30, n_products=50, n_warehouses=3,
     suppliers = pd.DataFrame({
         "supplier_id": np.arange(1, n_suppliers + 1),
         "supplier_name": [f"Supplier {i:03d}" for i in range(1, n_suppliers + 1)],
-        "region": rng.choice(REGIONS, n_suppliers),
+        "region": rng.choice(REGIONS, n_suppliers, p=[0.25, 0.25, 0.25, 0.15, 0.10]),
         "avg_lead_time": rng.integers(5, 31, n_suppliers).astype(float),
         "reliability_score": rel.round(3),
     })
+    suppliers["supplier_name"] = supplier_names(suppliers["region"].tolist(), seed)
 
     # ---- products -----------------------------------------------------------------
     fast = rng.random(n_products) < HIGH_DEMAND_SHARE
@@ -58,17 +59,18 @@ def generate(n_suppliers=30, n_products=50, n_warehouses=3,
         "product_id": np.arange(1, n_products + 1),
         "product_name": [f"Product P{i:03d}" for i in range(1, n_products + 1)],
         "category": rng.choice(CATEGORIES, n_products),
-        "unit_price": rng.uniform(5, 400, n_products).round(2),
+        "unit_price": (rng.uniform(5, 400, n_products) * 20).round(0),   # rupees
         "reorder_point": np.ceil(base_demand * lead + safety).astype(int),
         "safety_stock": safety,
     })
+    products["product_name"] = product_names(products["category"].tolist(), seed)
 
     # ---- sales --------------------------------------------------------------------
     t = np.arange(n_days)
-    doy = days.dayofyear.to_numpy()
+    doy = days.day_of_year.to_numpy()
     month = days.month.to_numpy()
-    weekday = days.dayofweek.to_numpy()
-    season_flag = np.isin(month, [11, 12]).astype(int)
+    weekday = days.day_of_week.to_numpy()
+    season_flag = np.isin(month, [10, 11])   # festive season (Diwali).astype(int)
     sales_rows = []
     sales_by_product = {}
     for i, pid in enumerate(products["product_id"]):

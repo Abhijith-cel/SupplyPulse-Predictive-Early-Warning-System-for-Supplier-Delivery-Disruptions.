@@ -14,6 +14,10 @@ from ml.forecasting.plots import fig_forecast
 from ml.preprocessing import load_processed
 
 st.set_page_config(page_title="SupplyPulse - Forecasting", page_icon="📈", layout="wide")
+from dashboard.components.ui_helpers import load_custom_css
+load_custom_css()
+from dashboard.components.auth_ui import require_login  # noqa: E402
+require_login()
 st.title("📈 Demand Forecasting")
 st.caption("Forecasts are produced by `python -m scripts.run_forecasting` and evaluated with a rolling backtest.")
 
